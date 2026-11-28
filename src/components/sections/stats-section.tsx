@@ -23,7 +23,7 @@ export function StatsSection() {
 
       ScrollTrigger.create({
         trigger: sectionRef.current,
-        start: "top 80%",
+        start: "top 82%",
         once: true,
         onEnter: () => setActivated(true),
       });
@@ -34,25 +34,23 @@ export function StatsSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative border-y border-white/10 bg-[#141614] py-16 lg:py-20"
+      className="relative border-y border-white/12 bg-[#101110]"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#999D97]">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 py-4 font-mono text-[11px] uppercase tracking-[0.18em]">
+          <span className="text-[#999D97]">
             Configurable Studio Benchmarks (Demo Values)
-          </p>
-          <p className="font-mono text-[11px] text-[#C5F36B]">
-            Editable in src/data/stats.ts
-          </p>
+          </span>
+          <span className="text-[#C5F36B]">Editable in src/data/stats.ts</span>
         </div>
 
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 divide-y divide-white/10 sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
           {STUDIO_STATS.map((stat) => (
             <div
               key={stat.id}
-              className="flex flex-col justify-between gap-4 bg-[#101110] p-7 sm:p-8"
+              className="flex flex-col justify-between gap-6 py-10 sm:px-7 first:sm:pl-0 last:sm:pr-0"
             >
-              <div className="flex items-baseline font-display text-5xl font-bold tracking-tight text-[#F5F5EF] sm:text-6xl">
+              <div className="flex items-baseline font-display text-5xl font-bold tracking-[-0.03em] tabular-nums text-[#F5F5EF] xl:text-6xl">
                 {stat.prefix && (
                   <span className="text-[#C5F36B]">{stat.prefix}</span>
                 )}

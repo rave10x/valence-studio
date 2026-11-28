@@ -45,7 +45,10 @@ export function FaqSection() {
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           <div className="faq-reveal">
-            <h2 className="font-display text-[clamp(2.1rem,4vw,3.4rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[#F5F5EF]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C5F36B]">
+              [06] Quick Clarity
+            </p>
+            <h2 className="mt-3 font-display text-[clamp(2.1rem,4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.035em] text-[#F5F5EF]">
               QUESTIONS,{" "}
               <span className="text-[#C5F36B]">ANSWERED CLEARLY.</span>
             </h2>

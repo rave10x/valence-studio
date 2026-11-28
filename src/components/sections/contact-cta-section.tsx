@@ -195,7 +195,10 @@ export function ContactCtaSection() {
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-16">
           <div className="cta-reveal">
-            <h2 className="font-display text-[clamp(2.5rem,5.2vw,4.75rem)] font-bold leading-[0.98] tracking-[-0.035em] text-[#F5F5EF]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C5F36B]">
+              [07] Initiate a Build
+            </p>
+            <h2 className="mt-3 font-display text-[clamp(2.5rem,5.2vw,4.75rem)] font-bold leading-[0.98] tracking-[-0.035em] text-[#F5F5EF]">
               HAVE AN IDEA?
               <br />
               <span className="text-[#C5F36B]">LET&apos;S MAKE IT REAL.</span>
@@ -218,7 +221,7 @@ export function ContactCtaSection() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full border border-white/15 bg-[#171917] px-5 text-sm font-medium text-[#F5F5EF] transition-colors hover:border-[#C5F36B] hover:text-[#C5F36B]"
+                className="inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full border border-white/15 bg-[#171917] px-5 text-sm font-medium text-[#F5F5EF] transition-all duration-200 hover:border-[#C5F36B] hover:text-[#C5F36B] active:scale-[0.97]"
               >
                 {copied ? (
                   <>
@@ -254,7 +257,7 @@ export function ContactCtaSection() {
             </div>
           </div>
 
-          <div className="cta-reveal rounded-3xl border border-white/12 bg-[#101110]/95 p-6 shadow-[0_32px_90px_rgba(0,0,0,0.5)] sm:p-8">
+          <div className="cta-reveal studio-panel rounded-2xl border border-white/12 p-6 sm:p-8">
             <div className="mb-6 flex items-center justify-between gap-4 border-b border-white/10 pb-4">
               <div>
                 <h3 className="font-display text-xl font-bold text-[#F5F5EF]">

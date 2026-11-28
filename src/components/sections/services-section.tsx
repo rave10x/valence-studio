@@ -1,123 +1,21 @@
 "use client";
 
-import { useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { SERVICES } from "@/data/services";
-import type { ServiceItem } from "@/types";
-import { GlareHover } from "@/components/ui/glare-hover";
+import { SERVICE_DETAILS } from "@/data/services-detail";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-function ServiceDiagram({ type }: { type: ServiceItem["visualType"] }) {
-  switch (type) {
-    case "grid-wireframe":
-      return (
-        <div className="grid h-20 grid-cols-4 gap-1.5 rounded-xl border border-white/10 bg-[#101110]/80 p-2.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1">
-          <div className="col-span-2 rounded bg-[#C5F36B]/25 border border-[#C5F36B]/40" />
-          <div className="col-span-2 rounded bg-white/8" />
-          <div className="col-span-1 rounded bg-white/8" />
-          <div className="col-span-3 rounded bg-white/12" />
-        </div>
-      );
-    case "code-architecture":
-      return (
-        <div className="flex h-20 flex-col justify-center gap-2 rounded-xl border border-white/10 bg-[#101110]/80 p-3 font-mono text-[10px] text-[#999D97] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
-          <div className="flex items-center gap-2">
-            <span className="h-1.5 w-8 rounded-full bg-[#C5F36B]" />
-            <span className="h-1.5 w-16 rounded-full bg-white/20" />
-          </div>
-          <div className="flex items-center gap-2 pl-3">
-            <span className="h-1.5 w-12 rounded-full bg-white/30" />
-            <span className="h-1.5 w-10 rounded-full bg-[#C5F36B]/55" />
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="h-1.5 w-14 rounded-full bg-white/15" />
-          </div>
-        </div>
-      );
-    case "commerce-checkout":
-      return (
-        <div className="flex h-20 items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#101110]/80 p-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1">
-          <div className="size-12 rounded-lg border border-white/15 bg-gradient-to-br from-white/12 to-transparent" />
-          <div className="flex-1 space-y-1.5">
-            <div className="h-2 w-16 rounded bg-white/25" />
-            <div className="h-2 w-10 rounded bg-white/10" />
-          </div>
-          <span className="rounded-full bg-[#C5F36B] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#101110]">
-            PAY
-          </span>
-        </div>
-      );
-    case "app-telemetry":
-      return (
-        <div className="flex h-20 items-end gap-1.5 rounded-xl border border-white/10 bg-[#101110]/80 p-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1">
-          {[35, 62, 48, 86, 68, 94].map((h, i) => (
-            <span
-              key={i}
-              className={`flex-1 rounded-sm transition-all duration-500 ${
-                i === 5
-                  ? "bg-[#C5F36B]"
-                  : "bg-white/15 group-hover:bg-white/28"
-              }`}
-              style={{ height: `${h}%` }}
-            />
-          ))}
-        </div>
-      );
-    case "design-tokens":
-      return (
-        <div className="flex h-20 items-center gap-2.5 rounded-xl border border-white/10 bg-[#101110]/80 p-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
-          <span className="size-8 rounded-full bg-[#C5F36B]" />
-          <span className="size-8 rounded-full border border-white/20 bg-[#F5F5EF]" />
-          <span className="size-8 rounded-full border border-white/20 bg-[#222522]" />
-          <span className="ml-auto font-mono text-[10px] text-[#999D97]">TOKENS</span>
-        </div>
-      );
-    case "vitals-meter":
-      return (
-        <div className="flex h-20 flex-col justify-between rounded-xl border border-white/10 bg-[#101110]/80 p-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1">
-          <div className="flex items-center justify-between font-mono text-[10px]">
-            <span className="text-[#999D97]">CWV TARGET</span>
-            <span className="text-[#C5F36B]">99</span>
-          </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
-            <div className="h-full w-[94%] rounded-full bg-[#C5F36B] transition-all duration-500 group-hover:w-full" />
-          </div>
-        </div>
-      );
-    case "search-index":
-      return (
-        <div className="flex h-20 flex-col justify-center gap-2 rounded-xl border border-white/10 bg-[#101110]/80 p-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
-          <div className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-[#C5F36B]" />
-            <span className="h-2 w-24 rounded bg-white/25" />
-          </div>
-          <div className="h-1.5 w-32 rounded bg-white/12" />
-          <div className="h-1.5 w-20 rounded bg-white/10" />
-        </div>
-      );
-    case "uptime-pulse":
-      return (
-        <div className="flex h-20 items-center justify-between rounded-xl border border-white/10 bg-[#101110]/80 p-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1">
-          <div className="flex items-center gap-2">
-            <span className="relative flex size-2.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#C5F36B] opacity-70" />
-              <span className="relative inline-flex size-2.5 rounded-full bg-[#C5F36B]" />
-            </span>
-            <span className="font-mono text-[11px] text-[#F5F5EF]">SLA READY</span>
-          </div>
-          <span className="font-mono text-[11px] text-[#999D97]">24/7</span>
-        </div>
-      );
-  }
-}
-
 export function ServicesSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeService = SERVICE_DETAILS[activeIndex] ?? SERVICE_DETAILS[0];
 
   useGSAP(
     () => {
@@ -125,17 +23,17 @@ export function ServicesSection() {
       if (reduce) return;
 
       gsap.fromTo(
-        ".service-card-item",
-        { y: 32, opacity: 0 },
+        ".service-ledger-row",
+        { y: 18, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.7,
-          stagger: 0.07,
+          duration: 0.55,
+          stagger: 0.05,
           ease: "power3.out",
           scrollTrigger: {
-            trigger: ".services-grid-wrap",
-            start: "top 80%",
+            trigger: ".service-ledger-list",
+            start: "top 82%",
             once: true,
           },
         }
@@ -144,7 +42,7 @@ export function ServicesSection() {
     { scope: sectionRef }
   );
 
-  const selectService = (serviceName: string) => {
+  const scopeProject = (serviceName: string) => {
     window.dispatchEvent(
       new CustomEvent("valence:select-service", { detail: { service: serviceName } })
     );
@@ -158,16 +56,16 @@ export function ServicesSection() {
     <section
       id="services"
       ref={sectionRef}
-      className="relative border-t border-white/10 bg-[#101110] py-24 lg:py-32"
+      className="relative border-t border-white/10 bg-[#121412] py-24 lg:py-32"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-white/12 pb-10 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C5F36B]">
-              Capabilities
+              [02] Capabilities Matrix
             </p>
-            <h2 className="mt-3 font-display text-[clamp(2.2rem,4.5vw,4rem)] font-bold leading-[1.02] tracking-[-0.03em] text-[#F5F5EF]">
-              WHAT WE DO BEST.
+            <h2 className="mt-3 font-display text-[clamp(2.3rem,4.6vw,4.1rem)] font-bold leading-[0.99] tracking-[-0.035em] text-[#F5F5EF]">
+              WHAT WE ENGINEER.
             </h2>
           </div>
 
@@ -180,62 +78,137 @@ export function ServicesSection() {
           </Link>
         </div>
 
-        <div className="services-grid-wrap mt-12 grid grid-cols-1 gap-5 md:grid-cols-12">
-          {SERVICES.map((service) => (
-            <div key={service.id} className={`service-card-item ${service.gridSpan}`}>
-              <GlareHover
-                color="rgba(197, 243, 107, 0.14)"
-                duration={0.65}
-                className="h-full rounded-3xl"
-              >
-                <article
-                  onClick={() => selectService(service.name)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      selectService(service.name);
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  data-cursor="DISCUSS"
-                  className="group flex h-full cursor-pointer flex-col justify-between gap-6 rounded-3xl border border-white/10 bg-[#151715] p-6 transition-colors duration-300 hover:border-[#C5F36B]/45 hover:bg-[#191C19] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5F36B] sm:p-7"
+        <div className="mt-12 grid gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:items-start">
+          {/* Left: Ruled Interactive Typographic Ledger */}
+          <div className="service-ledger-list divide-y divide-white/12 border-b border-white/12">
+            {SERVICE_DETAILS.map((service, idx) => {
+              const isActive = activeIndex === idx;
+              return (
+                <div
+                  key={service.slug}
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onFocus={() => setActiveIndex(idx)}
+                  className={`service-ledger-row group transition-colors duration-300 ${
+                    isActive ? "bg-[#171A17]" : "hover:bg-[#151815]"
+                  }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="font-mono text-xs tracking-[0.18em] text-[#C5F36B]">
+                  <div className="flex flex-row items-center justify-between gap-4 px-4 py-5 sm:px-6 sm:py-6">
+                    <button
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      className="flex flex-1 cursor-pointer items-baseline gap-5 text-left focus-visible:outline-none"
+                    >
+                      <span
+                        className={`font-mono text-xs tabular-nums tracking-[0.16em] transition-colors ${
+                          isActive ? "text-[#C5F36B]" : "text-[#999D97]"
+                        }`}
+                      >
                         {service.number}
                       </span>
-                      <span className="grid size-9 place-items-center rounded-full border border-white/12 text-[#F5F5EF] transition-all duration-300 group-hover:border-[#C5F36B] group-hover:bg-[#C5F36B] group-hover:text-[#101110]">
-                        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
-                      </span>
-                    </div>
-
-                    <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight text-[#F5F5EF] transition-transform duration-300 group-hover:translate-x-1">
-                      {service.name}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#999D97] transition-transform duration-300 group-hover:translate-x-0.5">
-                      {service.shortDescription}
-                    </p>
-                  </div>
-
-                  <div className="space-y-4">
-                    <ServiceDiagram type={service.visualType} />
-                    <div className="flex flex-wrap gap-2">
-                      {service.deliverables.map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-full border border-white/10 bg-[#101110]/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#999D97]"
+                      <div>
+                        <h3
+                          className={`font-display text-2xl font-bold tracking-tight transition-all duration-300 sm:text-3xl ${
+                            isActive
+                              ? "translate-x-1.5 text-[#F5F5EF]"
+                              : "text-[#F5F5EF]/75 group-hover:translate-x-1 group-hover:text-[#F5F5EF]"
+                          }`}
                         >
-                          {item}
-                        </span>
-                      ))}
+                          {service.name}
+                        </h3>
+                        <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#999D97]">
+                          {service.eyebrow}
+                        </p>
+                      </div>
+                    </button>
+
+                    <div className="flex shrink-0 items-center gap-3">
+                      <Link
+                        href={`/services/${service.slug}`}
+                        aria-label={`Explore ${service.name} specification`}
+                        className={`grid size-10 place-items-center rounded-full border transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.94] ${
+                          isActive
+                            ? "border-[#C5F36B] bg-[#C5F36B] text-[#101110]"
+                            : "border-white/15 text-[#F5F5EF] hover:border-[#C5F36B] hover:text-[#C5F36B]"
+                        }`}
+                      >
+                        <ArrowUpRight className="size-4" />
+                      </Link>
                     </div>
                   </div>
-                </article>
-              </GlareHover>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Right: Sticky Architectural Photography & Dossier Stage */}
+          <div className="lg:sticky lg:top-28">
+            <div className="studio-panel overflow-hidden rounded-2xl border border-white/12">
+              <div className="studio-photo-frame relative aspect-[4/3] w-full overflow-hidden bg-[#171917]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeService.slug}
+                    initial={{ opacity: 0.2, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0.2 }}
+                    transition={{ duration: 0.38, ease: [0.23, 1, 0.32, 1] }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={activeService.image}
+                      alt={activeService.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 38vw"
+                      className="object-cover"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                <div className="pointer-events-none absolute inset-x-5 bottom-4 z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em]">
+                  <span className="text-[#C5F36B]">
+                    {activeService.number} // {activeService.name}
+                  </span>
+                  <span className="text-[#F5F5EF]/80 tabular-nums">
+                    0{activeIndex + 1} / 0{SERVICE_DETAILS.length}
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-6 sm:p-7">
+                <p className="text-sm leading-relaxed text-[#F5F5EF]/88">
+                  {activeService.summary}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {activeService.tools.slice(0, 4).map((tool) => (
+                    <span
+                      key={tool}
+                      className="border border-white/12 bg-[#101110] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#999D97]"
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+                  <Link
+                    href={`/services/${activeService.slug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C5F36B] transition-opacity hover:opacity-80"
+                  >
+                    <span>Read full spec</span>
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={() => scopeProject(activeService.name)}
+                    className="cursor-pointer rounded-full border border-white/20 bg-[#101110] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#F5F5EF] transition-all duration-200 hover:border-[#C5F36B] hover:text-[#C5F36B] active:scale-[0.97]"
+                  >
+                    Scope this service
+                  </button>
+                </div>
+              </div>
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>

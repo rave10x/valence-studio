@@ -63,10 +63,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`dark ${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-[100dvh] bg-[#101110] text-[#F5F5EF] antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-[#C5F36B] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#101110]"
+        >
+          Skip to content
+        </a>
         <SmoothScrollProvider>
           <CustomCursor />
           <Navbar />
-          <main>{children}</main>
+          <main id="main-content">{children}</main>
           <Footer />
         </SmoothScrollProvider>
       </body>

@@ -1,96 +1,123 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { PROJECTS } from "@/data/projects";
+import { CASE_STUDIES } from "@/data/case-studies";
+import { Breadcrumbs } from "@/components/layout/breadcrumbs";
+import { CTASection } from "@/components/sections/cta-section";
+import { WorkGalleryClient } from "@/components/portfolio/work-gallery-client";
+import AccordionSlider from "@/components/blocks/accordion-slider";
+import HorizontalRail from "@/components/blocks/horizontal-rail";
+import HoverRevealList from "@/components/blocks/hover-reveal-list";
+import SpotlightGrid from "@/components/blocks/spotlight-grid";
+import ZoomParallax from "@/components/blocks/zoom-parallax";
 
 export const metadata: Metadata = {
-  title: "Selected Work & Studio Concepts",
+  title: "Selected Work & Demonstration Case Studies",
   description:
-    "Demonstration portfolio concepts across commerce, hospitality, SaaS telemetry, and global logistics.",
+    "Explore our demonstration portfolio across websites, e-commerce, web applications, and digital brand experiences.",
 };
 
 export default function WorkPage() {
   return (
-    <div className="bg-[#101110] pt-32 pb-24">
+    <div className="bg-[#101110] pt-28">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
-        <div className="max-w-3xl">
+        <Breadcrumbs items={[{ label: "Work" }]} />
+
+        <header className="max-w-4xl pb-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#171917] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#999D97]">
             <span className="size-1.5 rounded-full bg-[#C5F36B]" />
-            <span>Studio Concepts · Demonstration Archive</span>
+            <span>Demonstration Portfolio Concepts</span>
           </div>
-          <h1 className="mt-4 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[1] tracking-[-0.035em] text-[#F5F5EF]">
-            SELECTED WORK &amp;{" "}
-            <span className="text-[#C5F36B]">CONCEPT STUDIES.</span>
+          <h1 className="mt-5 font-display text-[clamp(2.5rem,5.2vw,4.8rem)] font-bold leading-[0.98] tracking-[-0.035em] text-[#F5F5EF]">
+            SELECTED WORK.{" "}
+            <span className="text-[#C5F36B]">BUILT WITH INTENTION.</span>
           </h1>
-          <p className="mt-5 max-w-[56ch] text-base leading-relaxed text-[#999D97] sm:text-lg">
-            Four focused digital product and brand concepts demonstrating our art direction, motion systems, and frontend architecture.
+          <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-[#999D97] sm:text-lg">
+            Four demonstration studies showing how our art direction, motion systems, and frontend engineering adapt across commerce, hospitality, SaaS, and logistics.
           </p>
-        </div>
-
-        <div className="mt-16 space-y-12">
-          {PROJECTS.map((project, index) => (
-            <article
-              key={project.id}
-              className="grid gap-8 rounded-3xl border border-white/10 bg-[#151715] p-6 sm:p-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10">
-                <Image
-                  src={project.image}
-                  alt={project.alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 48vw"
-                  className="object-cover"
-                />
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between gap-4">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#C5F36B]">
-                    0{index + 1} · {project.category}
-                  </span>
-                  <span className="font-mono text-xs text-[#999D97]">{project.year}</span>
-                </div>
-
-                <h2 className="mt-3 font-display text-3xl font-bold text-[#F5F5EF] sm:text-4xl">
-                  {project.name}
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#999D97] sm:text-base">
-                  {project.shortDescription}
-                </p>
-
-                <div className="mt-6 space-y-3 border-t border-white/10 pt-5 text-sm">
-                  <p className="text-[#F5F5EF]/85">
-                    <strong className="text-[#F5F5EF]">Challenge:</strong> {project.challenge}
-                  </p>
-                  <p className="text-[#F5F5EF]/85">
-                    <strong className="text-[#C5F36B]">Solution:</strong> {project.solution}
-                  </p>
-                </div>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full border border-white/12 bg-[#101110] px-3 py-1 font-mono text-xs text-[#999D97]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <Link
-                  href="/contact"
-                  className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-[#C5F36B] px-6 text-sm font-semibold text-[#101110] transition-colors hover:bg-[#F5F5EF]"
-                >
-                  <span>Start a Similar Project</span>
-                  <ArrowUpRight className="size-4" />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
+        </header>
       </div>
+
+      {/* Category Filters + Staggered Editorial Grid */}
+      <WorkGalleryClient />
+
+      {/* Flick UI Accordion Slider */}
+      <section className="border-t border-white/10 bg-[#121412] px-4 py-20 sm:px-6 lg:px-10">
+        <div className="mx-auto mb-10 max-w-[1400px]">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C5F36B]">
+            Interactive Showcase
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-bold text-[#F5F5EF] sm:text-4xl">
+            Expandable Case Strips
+          </h2>
+        </div>
+        <AccordionSlider
+          slides={CASE_STUDIES.map((c) => ({
+            href: `/work/${c.slug}`,
+            image: c.coverImage,
+            text: c.subCategory,
+            title: c.name,
+          }))}
+        />
+      </section>
+
+      {/* Flick UI Horizontal Rail */}
+      <HorizontalRail
+        heading="Featured Concept Rail"
+        cards={CASE_STUDIES.map((c) => ({
+          href: `/work/${c.slug}`,
+          image: c.coverImage,
+          tag: `${c.category} · ${c.year}`,
+          text: c.overview,
+          title: c.name,
+        }))}
+      />
+
+      {/* Flick UI Hover Reveal List */}
+      <section className="border-t border-white/10 bg-[#121412]">
+        <HoverRevealList
+          heading="Case Study Index"
+          items={CASE_STUDIES.map((c) => ({
+            href: `/work/${c.slug}`,
+            image: c.coverImage,
+            meta: `${c.category} · Demo`,
+            title: c.name,
+          }))}
+        />
+      </section>
+
+      {/* Flick UI Spotlight Grid */}
+      <SpotlightGrid
+        heading="Detail Across Every Surface"
+        subheading="Move your pointer across our concept plates."
+        photos={[
+          { src: "/images/project-makhan.webp", alt: "Makhan & Co." },
+          { src: "/images/project-aurel.webp", alt: "AUREL" },
+          { src: "/images/project-nexora.webp", alt: "NEXORA" },
+          { src: "/images/project-velocity.webp", alt: "VELOCITY" },
+          { src: "/images/service-web-design.webp", alt: "Web Design" },
+          { src: "/images/service-ecommerce.webp", alt: "E-commerce" },
+          { src: "/images/service-webapp.webp", alt: "Web Apps" },
+          { src: "/images/about-sculpture.webp", alt: "Sculpture" },
+        ]}
+      />
+
+      {/* Flick UI Zoom Parallax */}
+      <ZoomParallax
+        images={[
+          { src: "/images/hero-abstract-3d.webp", alt: "Center 3D focus" },
+          { src: "/images/project-makhan.webp", alt: "Makhan" },
+          { src: "/images/project-aurel.webp", alt: "AUREL" },
+          { src: "/images/project-nexora.webp", alt: "NEXORA" },
+          { src: "/images/project-velocity.webp", alt: "VELOCITY" },
+          { src: "/images/about-sculpture.webp", alt: "About sculpture" },
+          { src: "/images/process-launch.webp", alt: "Launch network" },
+        ]}
+      />
+
+      <CTASection
+        title="INSPIRED BY ONE OF THESE"
+        accent="CONCEPT STUDIES?"
+        description="Tell us what kind of digital experience you want to create and we will map the architecture with you."
+      />
     </div>
   );
 }

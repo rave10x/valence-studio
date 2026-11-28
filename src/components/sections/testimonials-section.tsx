@@ -44,16 +44,17 @@ export function TestimonialsSection() {
       <div aria-hidden="true" className="studio-dot-bg pointer-events-none absolute inset-0 opacity-40" />
 
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
-        <div className="testimonials-reveal mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#171917] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#999D97]">
-            <span className="size-1.5 rounded-full bg-[#C5F36B]" />
-            <span>Sample Testimonials (Placeholder Copy)</span>
+        <div className="testimonials-reveal flex flex-col justify-between gap-4 border-b border-white/12 pb-10 lg:flex-row lg:items-end">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C5F36B]">
+              Sample Testimonials (Placeholder Copy)
+            </p>
+            <h2 className="mt-3 font-display text-[clamp(2.1rem,4.2vw,3.7rem)] font-bold leading-[1.0] tracking-[-0.035em] text-[#F5F5EF]">
+              WORDS BUILT AROUND{" "}
+              <span className="text-[#C5F36B]">OUTCOMES.</span>
+            </h2>
           </div>
-          <h2 className="mt-4 font-display text-[clamp(2.1rem,4.2vw,3.6rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[#F5F5EF]">
-            WORDS BUILT AROUND{" "}
-            <span className="text-[#C5F36B]">OUTCOMES.</span>
-          </h2>
-          <p className="mt-3 text-sm text-[#999D97] sm:text-base">
+          <p className="max-w-[42ch] text-sm text-[#999D97] sm:text-base">
             Drag sideways, use arrow keys, or click any card to flip and inspect sample performance metrics.
           </p>
         </div>

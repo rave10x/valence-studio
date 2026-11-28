@@ -34,6 +34,7 @@
   --background: #101110;
   --foreground: #f5f5ef;
   --surface: #161816;
+  --surface-elevated: #181b18;
   --card: #171917;
   --card-foreground: #f5f5ef;
   --popover: #171917;
@@ -51,6 +52,8 @@
   --ring: #c5f36b;
   --radius: 1rem;
   --flick-sticky-top: 5rem;
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-expo: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 .dark {
@@ -95,8 +98,52 @@ body {
   color: #101110;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #c5f36b;
+  outline-offset: 3px;
+}
+
 .font-display {
   font-family: var(--font-display);
+}
+
+.studio-panel {
+  background: linear-gradient(180deg, rgba(25, 28, 25, 0.96) 0%, rgba(20, 22, 20, 0.96) 100%);
+  box-shadow:
+    0 22px 50px -18px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 0 rgba(245, 245, 239, 0.08);
+}
+
+.studio-photo-frame {
+  box-shadow:
+    0 28px 65px -20px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 0 rgba(245, 245, 239, 0.1);
+}
+
+.studio-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(16, 17, 16, 0.06) 0%, transparent 28%, rgba(16, 17, 16, 0.58) 100%),
+    radial-gradient(120% 100% at 50% 45%, transparent 55%, rgba(16, 17, 16, 0.42) 100%);
+  border-radius: inherit;
 }
 
 .studio-grid-bg {

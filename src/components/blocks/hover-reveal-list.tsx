@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUpRightIcon } from "lucide-react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { useRef, useState } from "react";
@@ -20,15 +21,15 @@ const ITEMS: RevealItem[] = [
   { meta: "India", title: "Agra" },
 ];
 
-const TONES = ["from-blue-700 to-slate-900", "from-sky-700 to-slate-900", "from-teal-700 to-slate-900", "from-slate-600 to-slate-900", "from-blue-800 to-sky-900"];
+const TONES = ["from-zinc-800 to-zinc-950", "from-neutral-800 to-neutral-950"];
 
 /** A list of big titles. Hovering a row shows its photo, which follows the cursor. */
 export default function HoverRevealList({
-  className = "mx-auto w-full max-w-[88rem] px-6 py-20 md:px-10",
+  className = "mx-auto w-full max-w-[1400px] px-4 py-20 sm:px-6 lg:px-10",
   heading = "Where we go",
-  headingClassName = "mb-10 text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.035em]",
+  headingClassName = "mb-10 font-display text-[clamp(2rem,3.6vw,3.4rem)] leading-none font-bold tracking-[-0.03em] text-[#F5F5EF]",
   items = ITEMS,
-  titleClassName = "text-[clamp(2rem,1rem+5vw,5.5rem)] leading-none font-bold tracking-[-0.04em]",
+  titleClassName = "font-display text-[clamp(1.75rem,3.6vw,3.5rem)] leading-none font-bold tracking-[-0.03em] text-[#F5F5EF]",
 }: {
   /** Classes for the section wrapper. */
   className?: string;
@@ -80,32 +81,32 @@ export default function HoverRevealList({
             </div>
           ))}
         </motion.div>
-        <ul>
+        <ul className="border-white/12">
           {items.map((item, index) => (
             <li
-              className={`border-t transition-opacity duration-300 last:border-b ${active !== null && active !== index ? "opacity-35" : ""}`}
+              className={`border-t border-white/12 transition-opacity duration-300 last:border-b ${active !== null && active !== index ? "opacity-35" : ""}`}
               key={item.title}
             >
-              <a
-                className="group flex items-center justify-between gap-6 py-6 outline-none focus-visible:bg-accent md:py-8"
+              <Link
+                className="group flex items-center justify-between gap-6 py-6 outline-none focus-visible:bg-white/5 md:py-8"
                 href={item.href ?? `#${item.title.toLowerCase().replace(/\s+/g, "-")}`}
                 onBlur={() => setActive(null)}
                 onFocus={() => setActive(index)}
                 onPointerEnter={() => setActive(index)}
                 onPointerLeave={() => setActive(null)}
               >
-                <span className={`${titleClassName} transition-transform duration-500 ease-out group-hover:translate-x-4`}>
+                <span className={`${titleClassName} transition-all duration-500 ease-out group-hover:translate-x-4 group-hover:text-[#C5F36B]`}>
                   {item.title}
                 </span>
                 <span className="flex items-center gap-4">
-                  <span className="text-muted-foreground hidden text-sm sm:block">{item.meta}</span>
+                  <span className="text-[#999D97] hidden font-mono text-xs uppercase tracking-wider sm:block">{item.meta}</span>
                   {item.image && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img alt="" className="size-14 rounded-lg object-cover [@media(hover:hover)]:hidden" loading="lazy" src={item.image} />
                   )}
-                  <ArrowUpRightIcon className="size-6 transition-transform duration-300 group-hover:rotate-45" />
+                  <ArrowUpRightIcon className="size-6 text-[#C5F36B] transition-transform duration-300 group-hover:rotate-45" />
                 </span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

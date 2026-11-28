@@ -15,11 +15,11 @@ export default function HomePage() {
     <>
       <HeroSection />
       <TrustIntroSection />
-      <ServicesSection />
       <WorkSection />
+      <ServicesSection />
+      <StatsSection />
       <WhyChooseUsSection />
       <ProcessSection />
-      <StatsSection />
       <TestimonialsSection />
       <PricingSection />
       <FaqSection />
